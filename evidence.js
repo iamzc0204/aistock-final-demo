@@ -291,5 +291,29 @@ window.AISTOCK_EVIDENCE = {
       }
     ],
     "source": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260901&stockNo=2330"
+  },
+  "eventBrief": {
+    "model": "gpt-5.6-luna",
+    "label": "歷史財報背景 · API 實際輸出",
+    "sections": [
+      {
+        "title": "財報事件摘要",
+        "text": "2026年10月15日，台積電發布2026年第三季財務報告新聞稿，第三季每股盈餘為新台幣29.43元，營收年增50.9%。",
+        "case": "twse"
+      },
+      {
+        "title": "量化結果解讀",
+        "text": "本次評估共4檔，量化最低總分門檻為66分；通過完整門檻標的數為0檔，四檔量化總分均低於門檻。",
+        "case": "twse"
+      }
+    ],
+    "note": "財報摘要只補充市場背景。候選名次、分數和門檻取自量化日報。",
+    "sources": [
+      {
+        "title": "台積電 2026 年第三季財務報告新聞稿",
+        "url": "https://pr.tsmc.com/chinese/news/3346",
+        "date": "2026-10-15"
+      }
+    ]
   }
 };

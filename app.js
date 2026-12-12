@@ -144,7 +144,7 @@ function renderHoldings(current) {
 
 function renderBrief(current, compare, name) {
   const original = name !== "standard";
-  const brief = name !== "twse" && evidence.brief;
+  const brief = name === "twse" ? evidence.eventBrief : evidence.brief;
   const result = $("brief-body");
   const sections = brief?.sections?.filter(section => section.case === name) ?? [];
   if (sections.length) {
@@ -164,7 +164,7 @@ function renderBrief(current, compare, name) {
         links.push(el("li", null, anchor, source.date ? " · " + source.date : null));
       } catch { /* A source without a valid link cannot be opened from the replay. */ }
     }
-    if (links.length) result.append(el("details", "sources", el("summary", null, "模型引述來源"), el("ul", null, ...links)));
+    if (links.length) result.append(el("section", "sources", el("strong", null, "事件來源"), el("ul", null, ...links)));
     return;
   }
   $("brief-context").textContent = original ? "純量化回放" : "模型流程紀錄";
