@@ -7,7 +7,8 @@
   <link rel="stylesheet" href="./site.css">
   <style>
     .film { width:min(1050px, 94%); margin:20px auto 36px; }
-    .film h1 { margin: 0 0 14px; font-size:clamp(22px,3vw,30px); }
+    .movie-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .film h1 { font-size:clamp(22px,3vw,30px); }
     video { display:block; width:100%; aspect-ratio:16/9; background:#081918; border-radius:9px; }
     .chapters { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin:16px 0; }
     .chapters button { background:#fff; color:var(--dark); border:1px solid var(--line); border-radius:5px; padding:7px 12px; font-size:14px; }
@@ -23,7 +24,10 @@
     <a class="edition" href="./history.html">歷史日報與入選追蹤 →</a>
   </div></header>
   <main class="film">
-    <h1>台股與 ETF 盤前早報操作示範</h1>
+    <div class="movie-head">
+      <h1>台股與 ETF 盤前早報操作示範</h1>
+      <a class="edition" href="https://youtu.be/EhnXnX9Yhq0" target="_blank" rel="noopener noreferrer">在 YouTube 觀看 <span aria-hidden="true">↗</span></a>
+    </div>
     <video controls playsinline preload="metadata" poster="demo-cover.jpg" src="./demo.mp4" aria-label="AiStock 完整示範，中文旁白與繁體中文字幕">
       <a href="./demo.mp4">開啟示範影片</a>
     </video>

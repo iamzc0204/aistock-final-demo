@@ -110,7 +110,7 @@ blockquote { margin: 0; padding-left: 10px; border-left: 2px solid var(--accent)
 .provenance dt { color: var(--muted); font-size: 12px; }
 .provenance dd { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
 .benchmark-note { color: var(--muted); margin: 5px 0 7px; font-size: 13px; }
-.footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; padding-block: 12px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 20px; padding-block: 12px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 .footer-mark { font-size: 17px; }
 .footer-mark .brand-mark { inline-size: 16px; block-size: 16px; }
 .footer-mark .brand-mark::after { inline-size: 5px; block-size: 5px; }
