@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AiStock 台股與 ETF 盤前早報的實跑案例回放。">
+  <title>AiStock｜台股與 ETF 盤前早報</title>
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./evidence.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead" id="top">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true"></span>AiStock</a>
+      <nav aria-label="報告導覽">
+        <a href="#top">日報回放</a>
+        <a href="#comparison">候選比較</a>
+        <a href="#holdings">持股追蹤</a>
+        <a href="#validation">驗證紀錄</a>
+      </nav>
+      <span class="edition">課程專案 · 實跑回放</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">台股與 ETF 盤前早報</h1>
+        <p>同一份行情，對照量化排序、AI 解讀與持股追蹤。</p>
+      </div>
+      <div class="replay-control">
+        <div class="segmented" role="group" aria-label="選擇回放案例">
+          <button type="button" data-case="standard" aria-pressed="true">候選與持股</button>
+          <button type="button" data-case="no-entry" aria-pressed="false" disabled>門檻測試</button>
+          <button type="button" data-case="twse" aria-pressed="false" disabled>證交所回放</button>
+        </div>
+        <p id="replay-date">正在載入回放資料</p>
+      </div>
+    </section>
+
+    <noscript>請啟用 JavaScript 以瀏覽日報案例。</noscript>
+    <p id="load-problem" class="empty" hidden>尚無可回放的日報資料。</p>
+    <div id="dashboard" hidden>
+      <section class="overview" aria-label="當日分析摘要">
+        <dl><dt>評估標的</dt><dd id="universe">—</dd></dl>
+        <dl><dt>候選標的</dt><dd id="candidate-count">—</dd></dl>
+        <dl><dt>範例持股</dt><dd id="holding-count">—</dd></dl>
+        <dl class="overview-status"><dt>決策狀態</dt><dd id="case-status">—</dd><dt class="sr-only">門檻通過數</dt><dd id="gate-status">—</dd></dl>
+      </section>
+
+      <div class="analysis-grid">
+        <section id="comparison" class="panel" aria-labelledby="comparison-title">
+          <div class="panel-head"><h2 id="comparison-title">候選比較</h2><p id="ranking-context"></p></div>
+          <div id="ranking"></div>
+        </section>
+        <section id="brief" class="panel brief" aria-labelledby="brief-title">
+          <div class="panel-head"><h2 id="brief-title">生成式 AI 早報</h2><p id="brief-context"></p></div>
+          <div id="brief-body" class="brief-body"></div>
+        </section>
+      </div>
+
+      <section id="holdings" class="panel" aria-labelledby="holdings-title">
+        <div class="panel-head"><h2 id="holdings-title">持股追蹤</h2><p>策略對範例部位產生的觀察項目</p></div>
+        <div id="holding-table"></div>
+      </section>
+
+      <section id="validation" class="panel" aria-labelledby="validation-title">
+        <div class="panel-head"><h2 id="validation-title">驗證紀錄</h2><p>同一資料的決策來源與後續報酬比較</p></div>
+        <div id="provenance"></div>
+        <div id="benchmark"></div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span class="wordmark footer-mark"><span class="brand-mark" aria-hidden="true"></span>AiStock</span>
+      <p>教育用途。回放數據與範例持股僅用於驗證系統。</p>
+    </footer>
+  </main>
+</body>
+</html>
